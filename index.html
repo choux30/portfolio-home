@@ -1,594 +1,263 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
-<meta name="description" content="Kasey Merschoff, Austin, Texas. Trustworthy AI for high-stakes paperwork. Fifteen projects with live demos, cited sources, and stated limits." />
-<link rel="icon" href="data:," />
-<title>Kasey Merschoff: Trustworthy AI for High-Stakes Paperwork</title>
-<style>
-  :root{
-    --bg:#faf8f2;
-    --bg-warm:#f3efe4;
-    --surface:#ffffff;
-    --ink:#17251c;
-    --ink-soft:#3d4f42;
-    --muted:#6b7a6e;
-    --line:#e3ddcf;
-    --line-strong:#d4cdb8;
-    --green:#14532d;
-    --green-deep:#0c3520;
-    --green-mid:#166534;
-    --green-tint:#eaf3ec;
-    --green-tint-2:#dcebe0;
-    --gold:#b9975b;
-    --radius:14px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  html:focus-within{scroll-behavior:smooth}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size:16px;
-    line-height:1.6;
-    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
-  }
-  a{color:var(--green-mid)}
-  a:focus-visible, button:focus-visible{outline:3px solid var(--green-mid); outline-offset:3px; border-radius:4px}
-
-  /* ---------- Hero ---------- */
-  .hero{
-    background:var(--green-deep);
-    color:#f2f5f0;
-    border-bottom:4px solid var(--gold);
-  }
-  .hero-inner{
-    max-width:1120px;
-    margin:0 auto;
-    padding:52px 24px 44px;
-  }
-  .hero-top{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:20px 32px;
-    margin-bottom:34px;
-  }
-  .identity p.name{
-    font-family: Georgia, "Times New Roman", serif;
-    font-size:1.35rem;
-    font-weight:700;
-    letter-spacing:.01em;
-    margin:0;
-    color:#fff;
-  }
-  .identity p.loc{
-    margin:2px 0 0;
-    font-size:.95rem;
-    color:#c8dccf;
-  }
-  .hero-links{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-  }
-  .hero-links a{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    min-height:44px;
-    padding:10px 16px;
-    border:1px solid rgba(255,255,255,.35);
-    border-radius:999px;
-    color:#fff;
-    text-decoration:none;
-    font-size:.92rem;
-    font-weight:600;
-    background:rgba(255,255,255,.06);
-  }
-  .hero-links a:hover{background:rgba(255,255,255,.14); text-decoration:underline}
-  .hero-links a.primary{
-    background:#fff;
-    color:var(--green-deep);
-    border-color:#fff;
-  }
-  .hero h1{
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight:700;
-    font-size:clamp(2.3rem, 5.2vw, 3.9rem);
-    line-height:1.05;
-    letter-spacing:-.01em;
-    margin:0 0 18px;
-    max-width:14ch;
-    color:#fff;
-  }
-  .hero h1 em{font-style:italic; color:#a7d3b5}
-  .hero .lede{
-    font-size:clamp(1.05rem, 2vw, 1.22rem);
-    line-height:1.65;
-    color:#dde9df;
-    max-width:62ch;
-    margin:0 0 28px;
-  }
-  .hero .lede strong{color:#fff; font-weight:700}
-  .chips{
-    list-style:none;
-    margin:0; padding:0;
-    display:flex; flex-wrap:wrap; gap:8px;
-  }
-  .chips li{
-    font-size:.86rem;
-    font-weight:600;
-    padding:7px 12px;
-    border-radius:999px;
-    background:rgba(255,255,255,.10);
-    border:1px solid rgba(255,255,255,.18);
-    color:#eef4ee;
-    line-height:1.3;
-  }
-  .chips li.solid{
-    background:var(--gold);
-    border-color:var(--gold);
-    color:#1e2a1a;
-  }
-  .hero-stats{
-    display:flex; flex-wrap:wrap; gap:0;
-    margin-top:36px;
-    border-top:1px solid rgba(255,255,255,.18);
-    padding-top:22px;
-  }
-  .stat{padding-right:32px; margin-right:32px; border-right:1px solid rgba(255,255,255,.18)}
-  .stat:last-child{border-right:none; margin-right:0; padding-right:0}
-  .stat b{display:block; font-family:Georgia,serif; font-size:1.7rem; line-height:1; color:#fff}
-  .stat span{font-size:.84rem; color:#c8dccf}
-
-  /* ---------- Nav strip ---------- */
-  .jump{
-    position:sticky; top:0; z-index:20;
-    background:rgba(250,248,242,.96);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  .jump-inner{
-    max-width:1120px; margin:0 auto; padding:0 24px;
-    display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center;
-    min-height:52px;
-  }
-  .jump a{
-    display:inline-flex; align-items:center; min-height:44px;
-    padding:8px 10px;
-    color:var(--ink-soft); text-decoration:none; font-size:.92rem; font-weight:600;
-  }
-  .jump a:hover{color:var(--green); text-decoration:underline}
-  .jump .jump-label{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-right:6px}
-
-  /* ---------- Layout ---------- */
-  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
-  section{padding:56px 0 8px}
-  .section-head{max-width:720px; margin-bottom:26px}
-  .section-num{
-    font-size:.82rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--green-mid); margin:0 0 8px;
-  }
-  .section-head h2{
-    font-family:Georgia,"Times New Roman",serif;
-    font-size:clamp(1.7rem,3.4vw,2.25rem);
-    line-height:1.15; margin:0 0 10px; color:var(--ink);
-  }
-  .section-head p{margin:0; color:var(--ink-soft); font-size:1.02rem}
-
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
-    gap:18px;
-  }
-  @media (max-width:380px){ .grid{grid-template-columns:1fr} }
-
-  .card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:22px 22px 18px;
-    display:flex; flex-direction:column;
-    box-shadow:0 1px 2px rgba(23,37,28,.04);
-  }
-  .card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
-  .card h3{
-    font-family:Georgia,"Times New Roman",serif;
-    font-size:1.22rem; line-height:1.25; margin:0; color:var(--ink);
-  }
-  .badge{
-    flex:none;
-    font-size:.72rem; font-weight:700; letter-spacing:.04em;
-    padding:5px 9px; border-radius:999px; line-height:1.2; white-space:nowrap;
-  }
-  .badge-live{background:var(--green); color:#fff}
-  .badge-repo{background:var(--bg-warm); color:var(--ink-soft); border:1px solid var(--line-strong)}
-  .tags{
-    list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0; padding:0;
-  }
-  .tags li{
-    font-size:.76rem; font-weight:600; color:var(--green);
-    background:var(--green-tint); padding:4px 8px; border-radius:6px; line-height:1.3;
-  }
-  .card p.desc{color:var(--ink-soft); font-size:.96rem; margin:12px 0 0; flex:1}
-  .metric{
-    margin-top:16px;
-    background:var(--green-tint);
-    border-radius:10px;
-    padding:12px 14px;
-  }
-  .metric .metric-label{
-    display:block; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green-mid); margin-bottom:3px;
-  }
-  .metric .metric-value{font-size:.94rem; font-weight:600; color:var(--ink); line-height:1.45}
-  .card-links{
-    display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line);
-  }
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:7px;
-    min-height:44px; padding:10px 16px; border-radius:9px;
-    font-size:.92rem; font-weight:700; text-decoration:none; line-height:1.2;
-  }
-  .btn-demo{background:var(--green); color:#fff; border:1px solid var(--green)}
-  .btn-demo:hover{background:var(--green-deep)}
-  .btn-code{background:#fff; color:var(--ink); border:1px solid var(--line-strong)}
-  .btn-code:hover{border-color:var(--green); color:var(--green)}
-  .btn-repo-note{
-    display:inline-flex; align-items:center; min-height:44px; padding:10px 4px;
-    font-size:.88rem; color:var(--muted); font-weight:600;
-  }
-
-  /* ---------- About ---------- */
-  .about{
-    margin-top:56px;
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:18px;
-    padding:36px 36px 30px;
-  }
-  @media (max-width:640px){ .about{padding:26px 22px 22px} }
-  .about h2{
-    font-family:Georgia,"Times New Roman",serif;
-    font-size:1.85rem; margin:0 0 6px; line-height:1.2;
-  }
-  .about .about-sub{color:var(--muted); margin:0 0 20px; font-size:.95rem}
-  .about-cols{
-    display:grid; grid-template-columns:1fr 1fr; gap:8px 36px;
-  }
-  @media (max-width:760px){ .about-cols{grid-template-columns:1fr} }
-  .about p{color:var(--ink-soft); margin:0 0 16px; font-size:1rem}
-  .about p strong{color:var(--ink)}
-  .currently{
-    margin-top:8px;
-    background:var(--green-tint);
-    border-radius:12px; padding:18px 20px;
-  }
-  .currently p{margin:0; color:var(--ink)}
-  .currently .clabel{display:block; font-size:.74rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green-mid); margin-bottom:5px}
-
-  /* ---------- Footer ---------- */
-  footer{
-    margin-top:56px;
-    background:var(--green-deep);
-    color:#d7e6da;
-  }
-  .footer-inner{max-width:1120px; margin:0 auto; padding:36px 24px 40px}
-  .footer-inner p{margin:0 0 10px; max-width:68ch}
-  .footer-inner p.note{font-size:1rem; color:#fff; font-weight:600}
-  .footer-inner p.small{font-size:.9rem; color:#b9cfbe}
-  .footer-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
-  .footer-links a{
-    display:inline-flex; align-items:center; min-height:44px; padding:10px 16px;
-    border:1px solid rgba(255,255,255,.35); border-radius:999px; color:#fff; text-decoration:none; font-weight:600; font-size:.92rem;
-  }
-  .footer-links a:hover{background:rgba(255,255,255,.12); text-decoration:underline}
-
-  @media (max-width:640px){
-    .hero-inner{padding:36px 20px 34px}
-    .wrap{padding:0 20px}
-    .jump-inner{padding:0 12px}
-    .stat{padding-right:20px; margin-right:20px}
-    section{padding:42px 0 4px}
-    .card{padding:20px 18px 16px}
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Former IRS tax examiner and computer science student in Austin. Explore applied AI, automation and software projects. Available for full-time work in June 2027.">
+<title>Kasey Merschoff | Trustworthy AI for High-Stakes Paperwork</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="hero">
-  <div class="hero-inner">
-    <div class="hero-top">
-      <div class="identity">
-        <p class="name">Kasey Merschoff</p>
-        <p class="loc">Austin, Texas</p>
-      </div>
-      <nav class="hero-links" aria-label="Contact">
-        <a class="primary" href="https://github.com/choux30" target="_blank" rel="noopener">GitHub: choux30</a>
-        <a href="mailto:kmerschoff@gmail.com">kmerschoff@gmail.com</a>
-      </nav>
-    </div>
-
-    <h1>Trustworthy AI for <em>high-stakes paperwork</em></h1>
-    <p class="lede">Systems where a wrong answer costs someone <strong>money, benefits, or rights</strong>, so the system must show its work, cite its sources, or abstain and hand the decision to a human.</p>
-
-    <ul class="chips" aria-label="Background and skills">
-      <li class="solid">13 years U.S. Treasury / IRS</li>
-      <li class="solid">8 years teaching and training</li>
-      <li>BS Computer Science, June 2027</li>
-      <li>Python</li>
-      <li>Java</li>
-      <li>TypeScript</li>
-      <li>SQL</li>
-      <li>FastAPI</li>
-      <li>React</li>
-      <li>Austin, Texas</li>
-    </ul>
-
-    <div class="hero-stats" aria-label="Portfolio at a glance">
-      <div class="stat"><b>15</b><span>projects below</span></div>
-      <div class="stat"><b>13</b><span>with live demos</span></div>
-      <div class="stat"><b>2</b><span>code only, labeled as such</span></div>
-    </div>
-  </div>
+<div class="hero-inner">
+<div class="hero-top">
+  <div class="identity"><p class="name">Kasey Merschoff</p><p class="loc">Austin, Texas</p></div>
+  <nav class="hero-links" aria-label="Contact">
+    <a class="primary" href="https://github.com/choux30">GitHub</a>
+    <button type="button" popovertarget="linkedin">LinkedIn</button>
+    <a href="mailto:kmerschoff@gmail.com">Email me</a>
+  </nav>
+</div>
+<h1>Trustworthy AI for <em>high-stakes paperwork</em></h1>
+<p class="lede">I’m Kasey, a former IRS tax examiner and computer science student. At the IRS, I investigated discrepancies and explained notices. Today I build software that helps people <strong>spot errors, check the evidence and decide what to do next.</strong></p>
+<ul class="chips" aria-label="Upcoming milestones">
+  <li class="solid">Incoming AI Decision Intelligence Intern · February 2027</li>
+  <li>BS in Computer Science · Expected June 2027</li>
+</ul>
+<p style="color:#dde9df;margin:14px 0 0">Seeking full-time roles in applied AI, intelligent automation and software engineering starting June 2027.</p>
+<div class="hero-links actions">
+  <a class="primary" href="#featured">View featured projects</a>
+  <a class="gold" href="Kasey-Merschoff-Resume.pdf" download>Download résumé</a>
+</div>
+<div class="hero-stats" role="group" aria-label="Highlights from my IRS work">
+  <div class="stat"><b>13 years</b><span>at the U.S. Treasury / IRS</span></div>
+  <div class="stat"><b>5,000+</b><span>records processed each year</span></div>
+  <div class="stat"><b>~40%</b><span>increase in audit throughput</span></div>
+  <div class="stat"><b>98%</b><span>quality maintained in audit screening</span></div>
+</div>
+</div>
 </header>
-
 <nav class="jump" aria-label="Page sections">
   <div class="jump-inner">
     <span class="jump-label">Jump to</span>
-    <a href="#paperwork">Paperwork, explained safely</a>
-    <a href="#money">Money systems</a>
-    <a href="#proof">Proof, not promises</a>
-    <a href="#about">About</a>
+    <a href="#featured">Featured</a><a href="#experience">Experience</a><a href="#paperwork">Paperwork</a>
+    <a href="#money">Finance</a><a href="#proof">Evaluation</a><a href="#about">About</a>
   </div>
 </nav>
-
-<main class="wrap">
-
-  <!-- Section 1 -->
-  <section id="paperwork" aria-labelledby="h-paperwork">
-    <div class="section-head">
-      <p class="section-num">Section 1</p>
-      <h2 id="h-paperwork">Paperwork people fear, explained safely</h2>
-      <p>Notices, benefits, deadlines, and documents. Each system answers only from cited sources, and says so when it cannot answer.</p>
-    </div>
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-top"><h3>CP2000 Notice Explainer</h3><span class="badge badge-live">Live demo</span></div>
-        <ul class="tags"><li>AI Agent</li><li>Evals</li></ul>
-        <p class="desc">A planner retrieves curated IRS guidance, answers only with citations, and abstains when evidence is missing. The model never writes tax guidance.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">30/30 synthetic eval vs 20/30 baseline, citations 31/31</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://cp2000.kaseymerschoff.com/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-code" href="https://github.com/choux30/cp2000-lab" target="_blank" rel="noopener">Code</a>
+<main class="wrap" id="main">
+<section id="featured" aria-labelledby="h-featured">
+  <div class="section-head">
+    <h2 id="h-featured">Featured projects</h2>
+    <p>Explore how these tools handle missing evidence, limited staff time and model errors.</p>
+  </div>
+  <div class="grid featured">
+    <article class="card">
+      <a class="thumb " href="cp2000.html" aria-label="Read the CP2000 Notice Explainer case study"><img src="images/cp2000.png" alt="CP2000 Lab showing the two amounts, a $200 difference and two linked explanations."></a>
+      <div class="feature-body">
+        <span class="badge badge-live">Browser demo</span>
+        <h3>CP2000 Notice Explainer</h3>
+        <p class="desc">A bank reports $500 in interest and a tax return shows $300. The explainer shows the difference and links to the IRS guidance behind each answer.</p>
+        <div class="metric"><span class="metric-label">Test results</span><span class="metric-value">The local planner matched 30 of 30 fixed synthetic cases, up from 20 of 30. All 31 selected statements retained their citations.</span></div>
+        <div class="card-links"><a class="btn btn-demo" href="cp2000.html" aria-label="Case study for CP2000 Notice Explainer">Case study</a><a class="btn btn-code" href="https://cp2000.kaseymerschoff.com/" aria-label="Demo for CP2000 Notice Explainer">Demo</a><a class="btn btn-code" href="https://github.com/choux30/cp2000-lab" aria-label="Code for CP2000 Notice Explainer">Code</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="thumb budget" href="tripwire.html" aria-label="Read the Tripwire case study"><span>Tripwire &nbsp; / &nbsp; Budget explorer</span><strong>$64,558 in fraud value flagged</strong><img src="images/tripwire.png" alt="Tripwire budget chart plotting simulated fraud value flagged against daily review capacity."></a>
+      <div class="feature-body">
+        <span class="badge badge-live">Saved replay</span>
+        <h3>Tripwire</h3>
+        <p class="desc">With room for 200 reviews a day, should a fraud team flag more suspicious payments or focus on the largest potential losses?</p>
+        <div class="metric"><span class="metric-label">Test results</span><span class="metric-value">The simpler model flagged 70.5% of simulated fraud value. Only 3.06% of its alerts were true positives.</span></div>
+        <div class="card-links"><a class="btn btn-demo" href="tripwire.html" aria-label="Case study for Tripwire">Case study</a><a class="btn btn-code" href="https://tripwire.kaseymerschoff.com/" aria-label="Demo for Tripwire">Demo</a><a class="btn btn-code" href="https://github.com/choux30/fraud-alert-triage" aria-label="Code for Tripwire">Code</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="thumb " href="caliber.html" aria-label="Read the Caliber case study"><img src="images/caliber.png" alt="Caliber model registry showing two models, a calibration chart and a blocked release."></a>
+      <div class="feature-body">
+        <span class="badge badge-live">Saved preview</span>
+        <h3>Caliber</h3>
+        <p class="desc">A new model ranked applications better overall but missed more files from a small partner that needed review. Caliber blocked the release.</p>
+        <div class="metric"><span class="metric-label">Test results</span><span class="metric-value">In a synthetic trial, the new model found 43 of 206 cases from that partner. The existing model found 123.</span></div>
+        <div class="card-links"><a class="btn btn-demo" href="caliber.html" aria-label="Case study for Caliber">Case study</a><a class="btn btn-code" href="https://caliber.kaseymerschoff.com/" aria-label="Demo for Caliber">Demo</a><a class="btn btn-code" href="https://github.com/choux30/ml-model-api" aria-label="Code for Caliber">Code</a></div>
+      </div>
+    </article>
+  </div>
+  <p class="note-text">These AI-assisted projects use synthetic data. The browser demo runs local rules. Replays and previews let you explore saved results. The code links include instructions for running each full project.</p>
+</section>
+<section id="experience" aria-labelledby="h-experience">
+  <div class="about">
+    <h2 id="h-experience">Experience and education</h2>
+    <p class="about-sub">From reviewing financial records to building software that helps people check them.</p>
+    <div class="about-cols">
+      <div>
+        <div class="entry">
+          <p class="dates">Incoming · February 2027</p>
+          <h3>AI Decision Intelligence Intern</h3>
+          <p>Bizdeglo</p>
         </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Benefits Navigator</h3><span class="badge badge-live">Live demo</span></div>
-        <ul class="tags"><li>Public Benefits</li><li>RAG</li></ul>
-        <p class="desc">Texas SNAP, Medicaid and CHIP, Pell, and LIHEAP explained from official agency statements. It abstains or routes out of state, and never determines eligibility.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Eval 40/40, cited claims 225/225</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://benefits.kaseymerschoff.com/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-code" href="https://github.com/choux30/benefits-navigator" target="_blank" rel="noopener">Code</a>
+        <div class="entry">
+          <p class="dates">2013 to 2026 · U.S. Department of the Treasury</p>
+          <h3>Internal Revenue Service</h3>
+          <p>In tax examination and quality review, I traced misapplied payments, investigated discrepancies and explained adjustments to taxpayers and their representatives.</p>
+          <p>I built a tool that processed more than 5,000 records a year and an audit screener that increased throughput by about 40% while maintaining 98% quality.</p>
         </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Daymark</h3><span class="badge badge-repo">Repo only</span></div>
-        <ul class="tags"><li>API</li><li>Date Logic</li></ul>
-        <p class="desc">Tax notice deadline tracker built on eight cited rule families. Holiday and weekend rolls are shown as step traces, with exact replay.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">114 tests, golden cases 52/52, 56/56 computations replayed</span></div>
-        <div class="card-links">
-          <span class="btn-repo-note">Demo: repo only</span>
-          <a class="btn btn-code" href="https://github.com/choux30/tax-notice-deadline-tracker" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Proofsheet</h3><span class="badge badge-live">Live demo</span></div>
-        <ul class="tags"><li>Document AI</li><li>Provenance</li></ul>
-        <p class="desc">Invoice and receipt extractor with field level provenance. It blocks a transposed total, a human confirms every record, and it never pays or posts.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">178/180 cases fully exact, provenance 4,507/4,507, 220 tests</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://proofsheet.kaseymerschoff.com/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-code" href="https://github.com/choux30/invoice-receipt-extractor" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- Section 2 -->
-  <section id="money" aria-labelledby="h-money">
-    <div class="section-head">
-      <p class="section-num">Section 2</p>
-      <h2 id="h-money">Money systems that cannot quietly go wrong</h2>
-      <p>Ledgers, rules, compliance, and triage where errors compound. Invariants, replay, and audit trails come before features.</p>
-    </div>
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-top"><h3>Regulated Fintech Ledger API</h3><span class="badge badge-live">Live API</span></div>
-        <ul class="tags"><li>Backend</li><li>Live API</li></ul>
-        <p class="desc">Double entry ledger with a hash chained audit trail and a tamper test. Hosted live, with a public reader key in the README.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Invariants 10/10, reconciliation net 0</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://ledger.kaseymerschoff.com/docs" target="_blank" rel="noopener">Live API docs</a>
-          <a class="btn btn-code" href="https://github.com/choux30/fintech-ledger-api" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Clausework</h3><span class="badge badge-repo">Repo only</span></div>
-        <ul class="tags"><li>Java</li><li>Rules Engine</li></ul>
-        <p class="desc">Java 21 and Spring Boot rules engine with five typed rule families and effective dated versions. Exact replay, and invented policy only.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">155/155 reference decisions exact and replayed, 175 JVM tests</span></div>
-        <div class="card-links">
-          <span class="btn-repo-note">Demo: repo only</span>
-          <a class="btn btn-code" href="https://github.com/choux30/java-financial-rules-engine" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Fintech Compliance Checker</h3><span class="badge badge-live">Live demo</span></div>
-        <ul class="tags"><li>Compliance</li><li>Audit</li></ul>
-        <p class="desc">Versioned rules over 5,000 synthetic events, with a replayable audit and false positive analysis with denominators. One limit change cut flags from 387 to 240.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">10,692 audit rows verified, 138 tests</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://compliance.kaseymerschoff.com/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-code" href="https://github.com/choux30/fintech-compliance-checker" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Savings Onboarding Flow</h3><span class="badge badge-live">Live demo</span></div>
-        <ul class="tags"><li>Frontend</li><li>Accessibility</li></ul>
-        <p class="desc">Five step React onboarding where sensitive fields never persist, submission is idempotent, and errors use a GOV.UK style error summary.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">axe 0 violations on 5 screens, 29 Playwright scenarios, 44 unit tests</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://onboarding.kaseymerschoff.com/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-code" href="https://github.com/choux30/react-savings-onboarding" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Tripwire</h3><span class="badge badge-live">Live demo</span></div>
-        <ul class="tags"><li>Fraud</li><li>ML Triage</li></ul>
-        <p class="desc">Alerts ranked by expected dollars at a budget of 200 reviews per day. A fancier model flags more events but catches less money, so the simpler model stays default, and the counterargument is stated.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">$64,558 of $91,623 fraud value caught at budget, 92 tests (70 golden)</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://tripwire.kaseymerschoff.com/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-code" href="https://github.com/choux30/fraud-alert-triage" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Relay</h3><span class="badge badge-live">Live demo</span></div>
-        <ul class="tags"><li>Cost</li><li>Quality</li></ul>
-        <p class="desc">AI usage cost and quality dashboard built on cost per successful task, with numerator and denominator shown. One story cuts spend 40% while cost per success improves only 3.6%. No prompt or response content is stored.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">119 tests, 27,651 synthetic events, axe 0 on 8 views</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://relay.kaseymerschoff.com/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-code" href="https://github.com/choux30/ai-usage-cost-quality-dashboard" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- Section 3 -->
-  <section id="proof" aria-labelledby="h-proof">
-    <div class="section-head">
-      <p class="section-num">Section 3</p>
-      <h2 id="h-proof">Proof, not promises</h2>
-      <p>Evaluation, calibration, data pipelines, and tooling. The point is not that a model can work once, but that you can tell when it stops working.</p>
-    </div>
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-top"><h3>LLM Eval Harness</h3><span class="badge badge-live">Live demo</span></div>
-        <ul class="tags"><li>Evals</li><li>Regression Gates</li></ul>
-        <p class="desc">Versioned datasets, bounded runs, and regression gates. A weakened planner fails the gate on purpose, so you can see the gate work.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Baseline 20/30, planner 30/30, weakened 28/30, gate FAIL</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://evals.kaseymerschoff.com/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-code" href="https://github.com/choux30/llm-eval-harness" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Caliber</h3><span class="badge badge-live">Live demo</span></div>
-        <ul class="tags"><li>ML</li><li>Calibration Gates</li></ul>
-        <p class="desc">Calibration treated as a release gate. A stronger v2 is blocked by a small partner slice gate, a leakage feature is refused, and out of distribution inputs abstain.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">v2 AUC 0.819 vs v1 0.775, but v2 blocked, 277 tests</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://caliber.kaseymerschoff.com/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-code" href="https://github.com/choux30/ml-model-api" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>IRS Open-Data ETL</h3><span class="badge badge-live">Live report</span></div>
-        <ul class="tags"><li>Data Engineering</li></ul>
-        <p class="desc">Checksums and provenance throughout, with DuckDB and partitioned Parquet, plus ten SQL analyses. A source count discrepancy is disclosed, not hidden, and the AWS layer is a labeled runbook.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">1,990,058 organizations validated, 43 tests</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://choux30.github.io/irs-open-data-etl/" target="_blank" rel="noopener">Live report</a>
-          <a class="btn btn-code" href="https://github.com/choux30/irs-open-data-etl" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Clearpath</h3><span class="badge badge-live">Live demo</span></div>
-        <ul class="tags"><li>Accessibility Tooling</li></ul>
-        <p class="desc">Browser only audit tool in plain language: what failed, who it affects, and how to fix it, with before and after. No accessibility score, and it states that automated checks catch only a subset.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">33/33 precision and recall on its corpus, 117 tests</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://choux30.github.io/accessibility-audit-tool/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-code" href="https://github.com/choux30/accessibility-audit-tool" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Dispatch</h3><span class="badge badge-live">Live demo</span></div>
-        <ul class="tags"><li>Agent Ops</li><li>Human in the Loop</li></ul>
-        <p class="desc">Ticket triage that separates urgency from sentiment, with redaction before storage and cited drafts only. It never sends or closes a ticket.</p>
-        <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Critical recall 29/29, injection overrides 0/6, citations 76/76</span></div>
-        <div class="card-links">
-          <a class="btn btn-demo" href="https://dispatch.kaseymerschoff.com/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-code" href="https://github.com/choux30/support-ticket-triage-agent" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about" aria-labelledby="h-about">
-    <div class="about">
-      <h2 id="h-about">About</h2>
-      <p class="about-sub">Kasey Merschoff, Austin, Texas</p>
-      <div class="about-cols">
-        <div>
-          <p>For 13 years I worked at the IRS in Austin: customer service, correspondence and tax examination, quality review, and eight years as a lead classroom instructor and coach. Along the way I built internal tools that cut hours of manual work to minutes, including a records tool processing 5,000+ records a year and an audit screener that raised throughput about 40 percent at 98 percent quality.</p>
-          <p>Now I am finishing a BS in Computer Science (June 2027) and aiming at the work that experience points to: AI and software systems for tax, benefits, fintech, and public services, where correctness and restraint matter more than demos that merely look smart. Every project above runs on synthetic or public data, states its limits next to its numbers, and was reviewed line by line before anything shipped.</p>
-        </div>
-        <div>
-          <div class="currently">
-            <p><span class="clabel">Currently</span>CS student, AI Decision Intelligence intern at Bizdeglo starting February 2027, and applying for junior AI and software roles for June 2027.</p>
-          </div>
-          <div class="card-links" style="border-top:none; padding-top:4px; margin-top:18px">
-            <a class="btn btn-demo" href="https://github.com/choux30" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn btn-code" href="mailto:kmerschoff@gmail.com">Email Kasey</a>
-          </div>
+        <div class="entry">
+          <p class="dates">Eight years at the IRS</p>
+          <h3>Lead classroom instructor and coach</h3>
+          <p>I wrote a guide for a recurring issue when taxpayers changed from separate to joint filing, secured management approval and trained colleagues on the procedure.</p>
         </div>
       </div>
+      <div>
+        <div class="currently">
+          <p class="dates">Expected June 2027</p>
+          <h3>BS in Computer Science</h3>
+          <p>University of the People · GPA 3.97/4.00</p>
+        </div>
+        <h3>Programming coursework</h3>
+        <p>For my <a href="https://github.com/choux30/java-socket-chat">Java chat application</a>, I used sockets and separate threads so several clients could exchange messages while the server tracked who was online.</p>
+        <p>In my <a href="https://github.com/choux30/weather-information-app">weather dashboard</a>, I connected a Java desktop interface to a forecast API and handled invalid locations and failed requests.</p>
+        <h3>Tools used across the portfolio</h3>
+        <ul class="tags"><li>Python</li><li>Java</li><li>TypeScript</li><li>SQL</li><li>FastAPI</li><li>React</li><li>PostgreSQL</li></ul>
+        <div class="card-links"><a class="btn btn-demo" href="Kasey-Merschoff-Resume.pdf" download>Download résumé</a><a class="btn btn-code" href="mailto:kmerschoff@gmail.com">Email me</a></div>
+      </div>
     </div>
-  </section>
-
-  <div style="height:8px"></div>
+  </div>
+</section>
+<section id="paperwork" aria-labelledby="h-paperwork">
+  <div class="section-head"><p class="section-num">Paperwork</p><h2 id="h-paperwork">Notices, benefits and document review</h2></div>
+  <div class="grid">
+    <article class="card">
+      <div class="card-top"><h3>Benefits Navigator</h3><span class="badge badge-live">Browser demo</span></div>
+      <ul class="tags"><li>Public Benefits</li><li>RAG</li></ul>
+      <p class="desc">Guides a fictional Texas household through food, health, education and energy programs. Each suggestion links to an official source. The agency or school decides eligibility.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Passed 40 of 40 practice cases. All 225 claims included citations.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://benefits.kaseymerschoff.com/" aria-label="Open demo for Benefits Navigator">Open demo</a><a class="btn btn-code" href="https://github.com/choux30/benefits-navigator" aria-label="Code for Benefits Navigator">Code</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><h3>Daymark</h3><span class="badge badge-repo">Run locally</span></div>
+      <ul class="tags"><li>API</li><li>Date Logic</li></ul>
+      <p class="desc">Shows how weekends and holidays affect a fictional tax notice deadline. Reviewers can follow each date change and repeat the calculation.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Matched 52 reference cases and reproduced all 56 saved calculations.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://github.com/choux30/tax-notice-deadline-tracker" aria-label="Code and setup for Daymark">Code and setup</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><h3>Proofsheet</h3><span class="badge badge-live">Saved replay</span></div>
+      <ul class="tags"><li>Document AI</li><li>Provenance</li></ul>
+      <p class="desc">Shows where each invoice amount came from. A $1,420 total that should be $1,240 blocks confirmation until a person reviews the discrepancy.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Matched every field on 178 of 180 synthetic documents. All 4,507 populated fields had source evidence.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://proofsheet.kaseymerschoff.com/" aria-label="Open demo for Proofsheet">Open demo</a><a class="btn btn-code" href="https://github.com/choux30/invoice-receipt-extractor" aria-label="Code for Proofsheet">Code</a></div>
+    </article>
+  </div>
+</section>
+<section id="money" aria-labelledby="h-money">
+  <div class="section-head"><p class="section-num">Finance</p><h2 id="h-money">Payments, policies and costs</h2></div>
+  <div class="grid">
+    <article class="card">
+      <div class="card-top"><h3>Regulated Fintech Ledger API</h3><span class="badge badge-live">Live API</span></div>
+      <ul class="tags"><li>Backend</li></ul>
+      <p class="desc">Keeps debits and credits in balance and prevents a retried request from posting twice. The public API offers read-only access to a synthetic ledger.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">All 10 balance and integrity checks passed. Debits and credits reconciled to zero.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://ledger.kaseymerschoff.com/docs" aria-label="API docs for Regulated Fintech Ledger API">API docs</a><a class="btn btn-code" href="https://github.com/choux30/fintech-ledger-api" aria-label="Code for Regulated Fintech Ledger API">Code</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><h3>Clausework</h3><span class="badge badge-repo">Run locally</span></div>
+      <ul class="tags"><li>Java</li><li>Rules Engine</li></ul>
+      <p class="desc">Recreates a financial decision using the policy in effect on that date. Reviewers can compare what would have happened under a later policy.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">The Java engine matched and replayed 155 reference decisions using fictional policies.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://github.com/choux30/java-financial-rules-engine" aria-label="Code and setup for Clausework">Code and setup</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><h3>Fintech Compliance Checker</h3><span class="badge badge-live">Saved replay</span></div>
+      <ul class="tags"><li>Compliance</li><li>Audit</li></ul>
+      <p class="desc">Shows which rule triggered each flag. Changing one limit reduced the number of flags from 387 to 240 across the same 5,000 simulated events.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Verified 10,692 audit entries. The analysis also counts false positives.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://compliance.kaseymerschoff.com/" aria-label="Open demo for Fintech Compliance Checker">Open demo</a><a class="btn btn-code" href="https://github.com/choux30/fintech-compliance-checker" aria-label="Code for Fintech Compliance Checker">Code</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><h3>Savings Onboarding Flow</h3><span class="badge badge-live">Browser demo</span></div>
+      <ul class="tags"><li>Frontend</li><li>Accessibility</li></ul>
+      <p class="desc">A five-step React application for a fictional savings account. People can fix errors with a keyboard, resume a draft and retry a submission without creating a duplicate.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Automated checks found no axe violations on five screens. Playwright covered 29 scenarios.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://onboarding.kaseymerschoff.com/" aria-label="Open demo for Savings Onboarding Flow">Open demo</a><a class="btn btn-code" href="https://github.com/choux30/react-savings-onboarding" aria-label="Code for Savings Onboarding Flow">Code</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><h3>Relay</h3><span class="badge badge-live">Saved replay</span></div>
+      <ul class="tags"><li>Cost</li><li>Quality</li></ul>
+      <p class="desc">Compares AI spending with the number of tasks completed successfully. In one example, spending fell 40% but cost per success improved only 3.6%.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">The dashboard uses 27,651 simulated events and stores no prompt or response text.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://relay.kaseymerschoff.com/" aria-label="Open demo for Relay">Open demo</a><a class="btn btn-code" href="https://github.com/choux30/ai-usage-cost-quality-dashboard" aria-label="Code for Relay">Code</a></div>
+    </article>
+  </div>
+</section>
+<section id="proof" aria-labelledby="h-proof">
+  <div class="section-head"><p class="section-num">Evaluation and data</p><h2 id="h-proof">How systems hold up in testing</h2></div>
+  <div class="grid">
+    <article class="card">
+      <div class="card-top"><h3>LLM Eval Harness</h3><span class="badge badge-live">Saved report</span></div>
+      <ul class="tags"><li>Evals</li><li>Regression Gates</li></ul>
+      <p class="desc">Compares three ways of answering the same 30 fictional notice questions. A deliberately weakened version gives two unsupported answers despite including citations.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Exact matches rose from 20 to 30, then fell to 28. The release check caught both regressions.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://evals.kaseymerschoff.com/" aria-label="View report for LLM Eval Harness">View report</a><a class="btn btn-code" href="https://github.com/choux30/llm-eval-harness" aria-label="Code for LLM Eval Harness">Code</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><h3>IRS Open-Data ETL</h3><span class="badge badge-live">Public report</span></div>
+      <ul class="tags"><li>Data Engineering</li></ul>
+      <p class="desc">Turns IRS public data into a searchable dataset. Ten SQL analyses show how the records fit together and explain a discrepancy in the source counts.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Validated 1,990,058 organizations with DuckDB. The project includes 43 tests.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://choux30.github.io/irs-open-data-etl/" aria-label="View report for IRS Open-Data ETL">View report</a><a class="btn btn-code" href="https://github.com/choux30/irs-open-data-etl" aria-label="Code for IRS Open-Data ETL">Code</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><h3>Clearpath</h3><span class="badge badge-live">Browser demo</span></div>
+      <ul class="tags"><li>Accessibility Tooling</li></ul>
+      <p class="desc">Finds accessibility problems in a page and shows who they affect. Compare a proposed fix with the original, then record manual keyboard and screen reader checks.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Found all 33 planted issues on 12 test pages. Automated checks cover only some accessibility barriers.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://choux30.github.io/accessibility-audit-tool/" aria-label="Open demo for Clearpath">Open demo</a><a class="btn btn-code" href="https://github.com/choux30/accessibility-audit-tool" aria-label="Code for Clearpath">Code</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><h3>Dispatch</h3><span class="badge badge-live">Saved replay</span></div>
+      <ul class="tags"><li>Agent Ops</li><li>Human in the Loop</li></ul>
+      <p class="desc">Ranks support tickets by urgency. A calm report of an account takeover can come before an angry refund request. A person reviews every draft.</p>
+      <div class="metric"><span class="metric-label">Evidence</span><span class="metric-value">Identified 29 of 29 critical test cases. All 76 claims in the synthetic evaluation had citations.</span></div>
+      <div class="card-links"><a class="btn btn-demo" href="https://dispatch.kaseymerschoff.com/" aria-label="Open demo for Dispatch">Open demo</a><a class="btn btn-code" href="https://github.com/choux30/support-ticket-triage-agent" aria-label="Code for Dispatch">Code</a></div>
+    </article>
+  </div>
+</section>
+<section id="about" aria-labelledby="h-about">
+  <div class="about">
+    <h2 id="h-about">About me</h2>
+    <p class="about-sub">Kasey Merschoff · Austin, Texas</p>
+    <div class="about-cols">
+      <div>
+        <p>When I saw the same payment twice on a taxpayer’s account, I had to figure out whether someone paid twice or a single payment appeared twice. The amounts alone couldn’t tell me. I needed to trace both entries and explain what happened.</p>
+        <p>That’s the question I bring to software engineering. If something looks wrong, can the person looking at the screen work out why?</p>
+      </div>
+      <div>
+        <div class="currently"><p><span class="clabel">How I work</span>I chose these projects to explore problems in tax, benefits and financial services. I used AI coding tools to help build the applications, tests and documentation. The case studies explain the choices behind the software, the failures the tests uncovered and what I’d investigate next.</p></div>
+        <div class="card-links"><a class="btn btn-demo" href="mailto:kmerschoff@gmail.com">Email Kasey</a><a class="btn btn-code" href="https://github.com/choux30">GitHub</a></div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
-
 <footer>
   <div class="footer-inner">
-    <p class="note">All demos use synthetic or public data. No taxpayer, customer, or personal information appears anywhere on this site.</p>
-    <p class="small">Kasey Merschoff, Austin, Texas. Demos link to subdomains of kaseymerschoff.com and to GitHub Pages where noted. Code only projects are labeled repo only.</p>
+    <p class="note">Kasey Merschoff · Austin, Texas</p>
+    <p class="small">These independent projects use public or synthetic data. No private taxpayer records appear in the examples.</p>
     <div class="footer-links">
-      <a href="https://github.com/choux30" target="_blank" rel="noopener">GitHub: github.com/choux30</a>
+      <a href="Kasey-Merschoff-Resume.pdf" download>Download résumé</a>
+      <a href="https://github.com/choux30">GitHub</a>
       <a href="mailto:kmerschoff@gmail.com">kmerschoff@gmail.com</a>
     </div>
   </div>
 </footer>
-
+<div popover id="linkedin" role="dialog" aria-labelledby="li-title">
+  <h2 id="li-title">LinkedIn</h2>
+  <p>I’m updating my profile. The best way to reach me right now is by email.</p>
+  <a class="btn btn-demo" href="mailto:kmerschoff@gmail.com">Email Kasey</a>
+  <button class="btn btn-code" type="button" popovertarget="linkedin" popovertargetaction="hide" autofocus>Close</button>
+</div>
 </body>
 </html>

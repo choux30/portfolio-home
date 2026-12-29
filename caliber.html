@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A new model ranked applications better overall but missed more files from a small partner that needed review. Caliber blocked the release.">
+<title>Caliber | Kasey Merschoff</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero"><div class="hero-inner">
+<div class="hero-top">
+  <div class="identity"><p class="name">Kasey Merschoff</p><p class="loc">Austin, Texas</p></div>
+  <nav class="hero-links" aria-label="Contact">
+    <a class="primary" href="https://github.com/choux30">GitHub</a>
+    <button type="button" popovertarget="linkedin">LinkedIn</button>
+    <a href="mailto:kmerschoff@gmail.com">Email me</a>
+  </nav>
+</div>
+<p style="color:#ddbc80;font-weight:bold">Caliber · Technical case study</p>
+<h1 style="max-width:24ch">When is a better score a bad release?</h1>
+<p class="lede">Caliber estimates which application packets need a person to review the documents. A missed packet can wait longer, even when a model’s overall ranking improves.</p>
+<div class="hero-links">
+<a href="https://caliber.kaseymerschoff.com/" class="primary">Open demo</a><a href="https://github.com/choux30/ml-model-api">View code</a><a href="index.html#featured">All projects</a>
+</div></div></header>
+<main class="wrap study" id="main">
+<figure><img src="images/caliber.png" alt="Caliber model registry showing two models, a calibration chart and a blocked release."><figcaption>Saved preview · Caliber model registry showing two models, a calibration chart and a blocked release.</figcaption></figure>
+<section><h2>The averages hid a problem for one partner</h2><p>On 12,000 synthetic test packets, the newer model’s ranking score (ROC AUC) rose from 0.775 to 0.819. The next check ran both models on the same later traffic without changing the active queue. The new model missed 80 additional packets that needed review from one small partner.</p><p>The release check compares recall, the share of required reviews each model finds. The small partner’s drop exceeded the five percentage points allowed. Caliber kept the existing model in place. The browser uses saved evidence and local simulations. The FastAPI service runs locally.</p>
+<table><caption>Same 206 review cases from the small partner</caption><thead><tr><th scope="col">Measure</th><th scope="col">Existing model</th><th scope="col">New model</th></tr></thead><tbody><tr><th scope="row">Found</th><td>123</td><td>43</td></tr><tr><th scope="row">Missed</th><td>83</td><td>163</td></tr><tr><th scope="row">Recall</th><td>59.7%</td><td>20.9%</td></tr></tbody></table>
+<p>The test set and the later comparison are separate. Both use invented data. The score only prioritizes document review. People decide what happens to an application.</p></section>
+<div class="currently"><p><span class="clabel">Try it in the demo</span>Open Shadow report and look for small partner recall. Then open Threshold simulator to see how a different cutoff changes the queue.</p><a class="btn btn-demo" href="https://caliber.kaseymerschoff.com/">Explore Caliber</a></div>
+<section><h2>What I’d test next</h2><p>I would check how often this pattern recurs in later months and estimate uncertainty for smaller partners before recommending a new cutoff.</p></section>
+<section><h2>Project credits</h2><p>I selected this problem for my portfolio and used AI assistance to develop the reference implementation, tests and documentation. The figures come from the project’s synthetic evaluations.</p>
+<p><a href="https://github.com/choux30/ml-model-api#readme">Read the technical notes and reproduction steps</a></p></section>
+<div class="card-links"><a href="index.html#featured" class="btn btn-code">Back to featured projects</a></div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <p class="note">Kasey Merschoff · Austin, Texas</p>
+    <p class="small">These independent projects use public or synthetic data. No private taxpayer records appear in the examples.</p>
+    <div class="footer-links">
+      <a href="Kasey-Merschoff-Resume.pdf" download>Download résumé</a>
+      <a href="https://github.com/choux30">GitHub</a>
+      <a href="mailto:kmerschoff@gmail.com">kmerschoff@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<div popover id="linkedin" role="dialog" aria-labelledby="li-title">
+  <h2 id="li-title">LinkedIn</h2>
+  <p>I’m updating my profile. The best way to reach me right now is by email.</p>
+  <a class="btn btn-demo" href="mailto:kmerschoff@gmail.com">Email Kasey</a>
+  <button class="btn btn-code" type="button" popovertarget="linkedin" popovertargetaction="hide" autofocus>Close</button>
+</div>
+</body>
+</html>
